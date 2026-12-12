@@ -160,7 +160,7 @@ src/components/         *.astro static sections, *.vue islands
 src/styles/global.css   Tailwind import, theme tokens, fonts
 scripts/                fetch-github.ts, make-fixture-data.ts, lib/ (pure functions)
 tests/                  vitest suites; fixtures/ holds recorded API responses
-public/                 favicon, .nojekyll
+public/                 favicon, .nojekyll, README.md, slidesim/ (redirects to Voxstrata)
 ```
 
 ## Tests
@@ -189,6 +189,15 @@ develop ruleset). If the site key ever has to be rotated:
    `/`. The Action pushes with `force_orphan: true`, so the target branch always
    holds a single commit with the current build; its `README.md` (from
    `public/README.md`) points back to this source repository.
+
+## slidesim redirects
+
+`public/slidesim/**/index.html` holds redirect pages for the renamed project
+slidesim, now Voxstrata. They are copied verbatim into the build, so the old
+`matthiaskoenig.github.io/slidesim/...` links keep working after every deploy.
+
+Never create a repository named `slidesim`, which would shadow these pages and
+end GitHub's redirect of the git URLs.
 
 ## Troubleshooting
 
